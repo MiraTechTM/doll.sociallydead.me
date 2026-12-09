@@ -2,14 +2,14 @@
 
 > A local narrator. https://doll.sociallydead.me/
 
-Doll speaks a markdown page, and she sings when the page asks. Qt Quick is the studio. Vulkan draws the doll. Doll Script is MAGIC.
+Doll speaks a markdown page. Qt Quick is the studio. Vulkan draws the doll. Doll Script is MAGIC.
 
 ## Pages
 
 - [Home](https://doll.sociallydead.me/): the voice, the three views, how she runs, and Contribute
 - [The room](https://doll.sociallydead.me/room/): one skeleton, one skin, and the company
-- [Doll Script](https://doll.sociallydead.me/script/): names, events, listeners, classes and interfaces, try and finally, OpenSim and LSL with the ll and os prefixes removed, a speaker that stays until the next name, page marks, singing, and the picture modules
+- [Doll Script](https://doll.sociallydead.me/script/): names, events, listeners, classes and interfaces, try and finally, OpenSim and LSL with the ll and os prefixes removed, a speaker that stays until the next name, page marks, sounds, and the picture modules
 
 ## Contribute
 
-Buy me a coffee: https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA
+Buy Doll an asset: https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA

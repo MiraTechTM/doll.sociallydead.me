@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Doll is a local narrator. One skeleton, one skin, and Doll Script. She speaks the page, and she sings when the page asks.">
+  <meta name="description" content="Doll is a local narrator. One skeleton, one skin, and Doll Script. She speaks the page.">
   <meta name="author" content="Mira">
-  <meta name="keywords" content="Doll, Doll Script, MAGIC, narrator, Qt, Vulkan, singing, The White Witch, Mira">
+  <meta name="keywords" content="Doll, Doll Script, MAGIC, narrator, Qt, Vulkan, The White Witch, Mira">
   <link rel="canonical" href="https://doll.sociallydead.me/">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -15,15 +15,15 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Doll">
-  <meta property="og:title" content="Doll — she sings when the page asks">
+  <meta property="og:title" content="Doll — she speaks the page">
   <meta property="og:description" content="A local narrator. Qt Quick is the studio. Vulkan draws the doll. Doll Script is the performance.">
   <meta property="og:url" content="https://doll.sociallydead.me/">
   <meta property="og:image" content="https://doll.sociallydead.me/assets/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Doll — she sings when the page asks">
+  <meta name="twitter:title" content="Doll — she speaks the page">
   <meta name="twitter:description" content="A local narrator. Qt Quick is the studio. Vulkan draws the doll. Doll Script is the performance.">
   <meta name="twitter:image" content="https://doll.sociallydead.me/assets/images/og.jpg">
-  <title>Doll — she sings when the page asks</title>
+  <title>Doll — she speaks the page</title>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
         "@type": "WebSite",
         "name": "Doll",
         "url": "https://doll.sociallydead.me/",
-        "description": "A local narrator. She speaks the page, and she sings when the page asks.",
+        "description": "A local narrator. She speaks the page.",
         "inLanguage": "en"
       },
       {
@@ -67,7 +67,7 @@
       </ul>
       <div class="nav-end">
         <a class="ua" href="https://thewhitewitchtm.sociallydead.me/ukraine/" aria-label="I support Ukraine"><span></span><span></span></a>
-        <a class="coffee" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+        <a class="asset" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Buy Doll an asset</a>
       </div>
     </nav>
   </header>
@@ -77,7 +77,7 @@
     <div class="banner-mark">
       <p class="banner-kicker">sociallydead</p>
       <h1>Doll</h1>
-      <p>She sings when the page asks.</p>
+      <p>She speaks the page.</p>
     </div>
     <div class="banner-cast">
       <img class="banner-witch" src="/assets/images/witch.jpg" width="1024" height="1024" alt="The witch, green hair, white hat and robe, wand and spellbook, inside a silver ring.">
@@ -90,7 +90,7 @@
       <div class="side-stick">
         <img src="/assets/images/mira.jpg" width="832" height="1248" alt="Mira, close, orange hair and a red blouse, singing over a cup of coffee.">
         <p class="rail-kicker">Mira</p>
-        <p class="rail-text">The cup is <code>mira.coffee</code>. It holds, steams, and sips when the line is hers.</p>
+        <p class="rail-text">The cup is <code>mira.coffee</code>. It holds, steams, and sips in the pause after her line.</p>
       </div>
     </aside>
 
@@ -101,7 +101,7 @@
           <li>Qt</li>
           <li>Vulkan</li>
           <li>MAGIC</li>
-          <li>Singing</li>
+          <li>Sounds</li>
         </ul>
       </div>
 
@@ -113,16 +113,12 @@
 
       <section id="voice">
         <p class="kicker">The voice</p>
-        <h2>She speaks. She sings.</h2>
+        <h2>She speaks.</h2>
         <p>Preview speaks the page in the voice of a reference clip, with Zonos3-Mini. You hear the words of the page. Generate uses the speech model from Settings. Chatterbox Turbo is the start.</p>
-        <p>A line can be sung. <code>@</code> names the singer. <code>&amp;</code> names the song. The types are ballad, shanty, waltz, march, and dirge. The words from the mark to <code>[end]</code> are one song.</p>
-        <pre><code>[&amp;shanty @Singer]
-Haul the night along.
-
-The next verse stays in the song.
-
-[end]</code></pre>
-        <p><code>singer.guitar</code> hangs on her chest and strums that beat. The band is a General MIDI score. The vocal is that doll's voice, locked to the tune. SoulX-Singer is used when <code>DOLL_SOULX</code> points at it. A singer with no clip uses Mira's voice. Poppy, Willa, Maren, Hester, Toby, Ellis, Grant, and Harlan each have a generated voice. Those clips are not Mira's.</p>
+        <p><code>@</code> names the speaker. <code>[/]</code> closes that tag, and the previous speaker comes back. <code>&amp;</code> names a sound. <code>[&amp;applause]</code> plays the whole clip. <code>[&amp;applause 3]</code> plays for three seconds, and the last second fades. The sounds are applause, cheers, boos, laugh, drum roll, and rimshot.</p>
+        <pre><code>[&amp;applause 3]
+Thank you.</code></pre>
+        <p>A sound with no words is the cue. Maren and Grant have generated voices. Those clips are not Mira's.</p>
         <p>The marks, the events, and the cup are written out on <a href="/script/">Doll Script</a>.</p>
       </section>
 
@@ -156,10 +152,10 @@ The next verse stays in the song.
 
       <section id="contribute">
         <p class="kicker">Contribute</p>
-        <h2>Buy me a coffee</h2>
-        <p>The site stays quiet. If the dolls kept you company, the coffee button is the way to leave something on the table.</p>
+        <h2>Buy Doll an asset</h2>
+        <p>The site stays quiet. If the dolls kept you company, this is how you buy Doll an asset.</p>
         <p>
-          <a class="coffee coffee-large" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+          <a class="asset asset-large" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Buy Doll an asset</a>
         </p>
       </section>
     </main>

@@ -141,7 +141,7 @@ a { color: inherit; }
 .ua span:last-child { background: #ffd500; }
 .ua:hover { filter: brightness(1.06); }
 
-a.coffee {
+a.asset {
   color: var(--accent);
   font-weight: 600;
   padding: 0.35em 0.8em;
@@ -154,9 +154,9 @@ a.coffee {
   background: transparent;
 }
 
-a.coffee:hover { background: rgba(201, 166, 255, 0.13); }
+a.asset:hover { background: rgba(201, 166, 255, 0.13); }
 
-a.coffee-large {
+a.asset-large {
   font-size: 1.05rem;
   padding: 0.7em 1.15em;
 }
@@ -345,8 +345,8 @@ a.coffee-large {
   border-bottom-color: var(--accent);
 }
 
-.content-area a.coffee { border-bottom: 0; color: var(--accent); }
-.content-area a.coffee:hover { color: var(--accent); }
+.content-area a.asset { border-bottom: 0; color: var(--accent); }
+.content-area a.asset:hover { color: var(--accent); }
 
 .chips {
   display: flex;
@@ -518,7 +518,7 @@ hr {
   }
   .cards { grid-template-columns: 1fr; }
   .cards img { height: 280px; object-position: center 15%; }
-  a.coffee { font-size: 0.84rem; padding: 0.32em 0.6em; }
+  a.asset { font-size: 0.84rem; padding: 0.32em 0.6em; }
 }
 
 @media (max-width: 700px) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Doll Script is MAGIC. Names, events, classes, and the cup that sips while the line is hers.">
+  <meta name="description" content="Doll Script is MAGIC. Names, events, classes, and the cup that sips in the pause after her line.">
   <meta name="author" content="Mira">
   <link rel="canonical" href="https://doll.sociallydead.me/script/">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
@@ -15,12 +15,12 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Doll">
   <meta property="og:title" content="Doll Script">
-  <meta property="og:description" content="Doll Script is MAGIC. Names, events, classes, and the cup that sips while the line is hers.">
+  <meta property="og:description" content="Doll Script is MAGIC. Names, events, classes, and the cup that sips in the pause after her line.">
   <meta property="og:url" content="https://doll.sociallydead.me/script/">
   <meta property="og:image" content="https://doll.sociallydead.me/assets/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Doll Script">
-  <meta name="twitter:description" content="Names, events, classes, and the cup that sips while the line is hers.">
+  <meta name="twitter:description" content="Names, events, classes, and the cup that sips in the pause after her line.">
   <meta name="twitter:image" content="https://doll.sociallydead.me/assets/images/og.jpg">
   <title>Doll Script</title>
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -40,7 +40,7 @@
       </ul>
       <div class="nav-end">
         <a class="ua" href="https://thewhitewitchtm.sociallydead.me/ukraine/" aria-label="I support Ukraine"><span></span><span></span></a>
-        <a class="coffee" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+        <a class="asset" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Buy Doll an asset</a>
       </div>
     </nav>
   </header>
@@ -57,7 +57,7 @@
           <li><a href="#language">The language</a></li>
           <li><a href="#page">On the page</a></li>
           <li><a href="#lsl">OpenSim</a></li>
-          <li><a href="#singing">Singing</a></li>
+          <li><a href="#sounds">Sounds</a></li>
           <li><a href="/#contribute">Contribute</a></li>
         </ul>
       </div>
@@ -70,8 +70,8 @@
 
       <section id="names">
         <h2>Names</h2>
-        <p>A doll has a name. Mira is <code>mira</code>. The witch is <code>witch</code>. The tiefling is <code>tiefling</code>. The singer is <code>singer</code>. The professor is <code>professor</code>. The same pattern names the rest of the company: <code>reaper</code>, <code>mandy</code>, <code>kimmel</code>, <code>miller</code>, <code>billy</code>, <code>elon</code>, <code>desi</code>, <code>trump</code>.</p>
-        <p>Poppy, Willa, Maren, and Hester are <code>poppy</code>, <code>willa</code>, <code>maren</code>, and <code>hester</code>, at 8, 16, 34, and 72. Toby, Ellis, Grant, and Harlan are <code>toby</code>, <code>ellis</code>, <code>grant</code>, and <code>harlan</code>, at 8, 16, 40, and 74. Those eight voices are generated. They are not Mira's clip.</p>
+        <p>A doll has a name. Mira is <code>mira</code>. The witch is <code>witch</code>. The tiefling is <code>tiefling</code>. The singer is <code>singer</code>. The professor is <code>professor</code>. The same pattern names the rest of the company: <code>reaper</code>, <code>mandy</code>, <code>kimmel</code>, <code>miller</code>, <code>billy</code>, <code>elon</code>, <code>desi</code>, <code>trump</code>, <code>colbert</code>, <code>meyers</code>, <code>obama</code>, <code>aoc</code>, <code>bernie</code>, <code>stewart</code>, <code>putin</code>, <code>zelensky</code>, <code>oliver</code>, <code>rfk</code>, <code>si</code>, <code>goddess</code>, <code>jesus</code>, <code>god</code>.</p>
+        <p>Maren is <code>maren</code>, at 34. Grant is <code>grant</code>, at 40. Those two voices are generated. They are not Mira's clip. The singer keeps Mira's voice. The goddess keeps the witch's.</p>
         <p>A dot reaches what she wears. The doll and the asset are the same kind of thing. Each one has properties, functions, and events.</p>
         <ul>
           <li><code>mira.speaking</code> is a property.</li>
@@ -87,7 +87,7 @@
       <section id="cup">
         <h2>The cup</h2>
         <p>That file is <code>assets/coffee/script.magic</code>. <code>hold</code> is the cup's own function, so the host names come in by import. <code>@doll</code> brings every host name when you are not using one of them for yourself. A function in the doll's own file lands on her. <code>hello()</code> in <code>assets/mira/script.magic</code> is <code>mira.hello</code>.</p>
-        <pre><code>import ik, curl, emit, closeJaw, tilt, speaking from "doll"
+        <pre><code>import ik, curl, emit, closeJaw, tilt, speaking, mouth from "doll"
 
 fn hold()
   ik("right", "mChest", "mHead", "hold", "sip")
@@ -108,11 +108,11 @@ let holds = "right"
 fn always()
   mira.coffee.hold()
   mira.coffee.steam()
-  if speaking() then
+  if not speaking() or mouth() &lt;= 0.08 then
     mira.coffee.sip()
   end
 end</code></pre>
-        <p>The numbers stay on <code>mira.coffee</code>. The file is the performance.</p>
+        <p>A sip is the pause after a line, not the line itself. The numbers stay on <code>mira.coffee</code>. The file is the performance.</p>
       </section>
 
       <section id="events">
@@ -129,7 +129,7 @@ end</code></pre>
             <tr><td><code>destroy</code></td><td>The script is replaced.</td></tr>
             <tr><td><code>chapterStart</code></td><td>A chapter opens. The argument is that chapter.</td></tr>
             <tr><td><code>chapterEnd</code></td><td>That chapter closes. The argument is the chapter that closed.</td></tr>
-            <tr><td><code>always</code></td><td>Every pose. The doll first, then each worn asset. The cup sips here, while the line is hers.</td></tr>
+            <tr><td><code>always</code></td><td>Every pose. The doll first, then each worn asset. The cup sips here, in the pause after her line.</td></tr>
             <tr><td><code>pose</code></td><td>With <code>always</code>.</td></tr>
             <tr><td><code>timer</code></td><td>After <code>setTimer(seconds)</code>.</td></tr>
             <tr><td><code>attach</code></td><td>When it is worn.</td></tr>
@@ -171,7 +171,7 @@ end</code></pre>
 
 [@Trump!trump.rant] The suit is the avatar.
 
-[!sip](mira.coffee.sip())</code></pre>
+[!sip]</code></pre>
         <pre><code>[@Witch] One.
 
 Still the witch.
@@ -187,10 +187,10 @@ And still Mira.</code></pre>
           <tbody>
             <tr><td><code>[@Witch]</code></td><td>Selects that speaker. Later paragraphs keep her until a new name is selected.</td></tr>
             <tr><td><code>[@Mira :)]</code></td><td>A smile can sit in the bracket. <code>:smile:</code> does the same.</td></tr>
-            <tr><td><code>[&amp;shanty @Singer]</code></td><td>Turns singing on. Shanty is the type. Singer is the mouth.</td></tr>
-            <tr><td><code>[&amp;shanty]</code></td><td>Sets the type and leaves the mouth.</td></tr>
-            <tr><td><code>[@Singer]</code></td><td>Selects who sings.</td></tr>
-            <tr><td><code>[end]</code></td><td>Closes the song.</td></tr>
+            <tr><td><code>[/]</code></td><td>Closes the open speaker. The previous speaker comes back.</td></tr>
+            <tr><td><code>[&amp;applause]</code></td><td>Plays the whole clip. The sounds are applause, cheers, boos, laugh, drum roll, and rimshot.</td></tr>
+            <tr><td><code>[&amp;applause 3]</code></td><td>Plays for 3 seconds. The last second fades. Speech continues when that time ends.</td></tr>
+            <tr><td><code>[@Singer]</code></td><td>Selects that speaker. Later paragraphs keep her until a new name, or until <code>[/]</code> in the same paragraph.</td></tr>
             <tr><td><code>[!sip]</code></td><td>Runs the function <code>sip</code>.</td></tr>
             <tr><td><code>[@Trump!trump.rant]</code></td><td>Runs that script on Trump, even when another mouth is talking. <code>!</code> names the script, so the cue is <code>trump.rant</code>.</td></tr>
             <tr><td><code>[!mira.coffee.hold]</code></td><td>Runs that function.</td></tr>
@@ -198,43 +198,16 @@ And still Mira.</code></pre>
             <tr><td><code>[! mira.coffee.sip() ]</code></td><td>The call can sit inside the brackets.</td></tr>
           </tbody>
         </table>
-        <p>Singing stays on through later paragraphs until <code>[end]</code>, or until a different narrator is selected, so the mark is not repeated on every verse. The words from the on mark to <code>[end]</code> are one song. The types are ballad, shanty, waltz, march, and dirge.</p>
+        <p><code>[/]</code> ends the open tag. The previous speaker resumes, so one paragraph can hold several speakers. Each of those is its own chapter card: the mouth and the voice stay with that doll. A sound does not carry into the next paragraph. A speaker does.</p>
         <p>A fence is three backticks. Doll shows that listing on the terminal, in the same colors, while the chapter is on the clock. MAGIC inside the fence is highlighted and checked.</p>
         <p>The spoken text leaves the marks off, and it leaves the markdown marks off too. A call with no words of its own rides on the nearest spoken line. LOL and LMAO are a laugh. IMHO is “in my humble opinion”. The voice says the words. It does not spell the letters.</p>
-        <p>The project starts as <code>main.md</code> and <code>main.ms</code>. A short call can sit on the page. Longer functions live in <code>main.ms</code>. Typing <code>@</code> then <code>!</code> completes the names.</p>
+        <p>The project starts as <code>main.md</code> and <code>main.ds</code>, with intro and extro beside them. A short call can sit on the page. Longer functions live in <code>main.ds</code>. Typing <code>@</code> then <code>!</code> completes the names.</p>
       </section>
 
-      <section id="singing">
-        <h2>While she sings</h2>
-        <p><code>singing()</code> is true on a sung line. <code>tune()</code> is ballad, shanty, waltz, march, or dirge. <code>bpm()</code> is the tempo. <code>beat()</code> counts from the start of the chapter. <code>pulse()</code> is 1 on the strum and falls to 0 across the beat. It is 0 when nobody is singing.</p>
-        <p>The guitar is <code>singer.guitar</code>. It hangs on the chest. The left hand frets. The right hand stays on the body. <code>hands()</code> puts both hands there.</p>
-        <pre><code>@doll
-import pulse, tune, setRot, setPos, hands from "doll"
-
-fn strum()
-  let hit = pulse()
-  let kind = tune()
-  let amp = 0.12
-  if kind == "shanty" then
-    amp = 0.18
-  elseif kind == "waltz" then
-    amp = 0.15
-  elseif kind == "march" then
-    amp = 0.10
-  elseif kind == "dirge" then
-    amp = 0.08
-  end
-  let sway = hit * amp
-  setRot(-1.4208, sway, 0.55 + sway * 0.2)
-  setPos(0.08, -0.02, -0.10 - hit * 0.006)
-  hands()
-end
-
-let holds = "both"
-
-fn always()
-  strum()
-end</code></pre>
+      <section id="sounds">
+        <h2>Sounds</h2>
+        <p><code>sound()</code> is the audience cue on this line: applause, cheers, boos, laugh, drumroll, or rimshot. It is empty when the line is speech only. No number plays the whole clip. A number is seconds, and the last second fades. <code>singing()</code> stays, and it is false. The page does not sing. <code>tune()</code>, <code>bpm()</code>, <code>beat()</code>, and <code>pulse()</code> stay, and they are quiet.</p>
+        <p>The guitar is <code>singer.guitar</code>. It hangs on the chest. Its script still calls <code>hands()</code>, and the strum sits still while those numbers are quiet.</p>
       </section>
 
       <section id="lsl">
@@ -351,16 +324,16 @@ scene.box(0.2, 0.9, -0.4, 0.15, 0.15, 0.15, "#d4552a")
 fn always()
   scene.update()
 end</code></pre>
-        <p><code>tv</code>, <code>news</code>, <code>terminal</code>, <code>dragon</code>, <code>frog</code>, <code>cat</code>, <code>dog</code>, <code>bird</code>, <code>aquarium</code>, and <code>plant</code> are the script names. <code>prop("tv-2")</code> reaches a second one. The fish swim. <code>tv.text</code> and <code>tv.image</code> set the screen. The image is a WebP. <code>news.text</code> is the line on the glass. <code>terminal.text</code> is the listing. <code>dragon.stance</code> is <code>fly</code> or <code>ground</code>. Ground folds the wings. Fly lifts him and spreads them.</p>
-        <p>A bat, a lantern, a candle, a clock, and a skull can sit on the stage beside those. The bat flaps. The lantern glows. The candle flickers. The clock hand follows <code>clock()</code>. The skull bobs. Rain, a hearth, night, and a cafe are the background loops. <code>loopSound</code> keeps the one you chose until a different name is chosen, and the loop ducks while someone speaks.</p>
+        <p><code>tv</code>, <code>news</code>, <code>terminal</code>, <code>canvas</code>, <code>dragon</code>, <code>frog</code>, <code>cat</code>, <code>dog</code>, <code>bird</code>, <code>bat</code>, <code>aquarium</code>, <code>plant</code>, <code>ghost</code>, <code>skeleton</code>, and <code>laptop</code> are the script names. <code>prop("tv-2")</code> reaches a second one. The fish swim. A bigger tank holds more of them. <code>tv.text</code> and <code>tv.image</code> set the screen. The image is a WebP. <code>canvas.text</code> is markdown on the linen, and speech does not read it. <code>canvas.image</code> is a picture or a video, and a video plays on the glass with its sound. <code>[!canvas,load,/path]</code> puts that file on the glass. <code>[!canvas,play]</code> and <code>[!canvas,pause]</code> run the clip. <code>[!canvas,wait]</code> holds the page until the clip ends, and the next line starts after it. <code>news.text</code> is the line on the glass. <code>terminal.text</code> is the listing. The laptop plays pong. <code>dragon.stance</code> is <code>fly</code> or <code>ground</code>. Ground folds the wings. Fly lifts him and spreads them.</p>
+        <p>A lantern, a candle, a clock, and a skull can sit on the stage beside those. The bat flaps. The lantern glows. The candle flickers. The clock hand follows <code>clock()</code>. The skull bobs. Rain, a hearth, night, and a cafe are the room tones. <code>loopSound</code> keeps the one you chose until a different name is chosen, and the loop ducks while someone speaks. Chalkboard, Cottage, White House, and Chapel are the MiraTalks loops. News, Graveyard, and Server room are fifteen-second loops. Witch house is the cottage still. The Late Cauldron is the wide neon room. A choice stays until a later chapter changes it.</p>
       </section>
 
       <section id="contribute">
         <p class="kicker">Contribute</p>
-        <h2>Buy me a coffee</h2>
-        <p>The language page is free to read. The coffee button is Contribute.</p>
+        <h2>Buy Doll an asset</h2>
+        <p>The language page is free to read. The button is Contribute. It buys Doll an asset.</p>
         <p>
-          <a class="coffee coffee-large" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+          <a class="asset asset-large" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Buy Doll an asset</a>
         </p>
       </section>
     </main>
