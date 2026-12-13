@@ -479,6 +479,11 @@ a.asset-large {
   display: block;
 }
 
+.cards img.plate {
+  height: 168px;
+  object-position: center center;
+}
+
 a.card-link {
   display: block;
   color: inherit;
