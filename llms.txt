@@ -2,14 +2,42 @@
 
 > A local narrator. https://doll.sociallydead.me/
 
-Doll speaks a markdown page. Qt Quick is the studio. Vulkan draws the doll. Doll Script is MAGIC.
+Doll is an engine, a script, a runtime, and a Qt client. She speaks a markdown page. Doll Script compiles to bytecode. Calls start with ds. The doll's name is an argument when the call moves someone. self is the doll whose event is running.
 
 ## Pages
 
-- [Home](https://doll.sociallydead.me/): the voice, the three views, how she runs, and Contribute
+- [Home](https://doll.sociallydead.me/): the voice, the three views, the two channels, the repositories, how she runs, and the fund
 - [The room](https://doll.sociallydead.me/room/): one skeleton, one skin, and the company
-- [Doll Script](https://doll.sociallydead.me/script/): names, events, listeners, classes and interfaces, try and finally, OpenSim and LSL with the ll and os prefixes removed, a speaker that stays until the next name, page marks, sounds, and the picture modules
+- [Doll Script](https://doll.sociallydead.me/script/): bytecode, ds calls, events, page marks, and the cup
+- [Fund](https://doll.sociallydead.me/fund/): gifts for dolls and assets. The code stays free
 
-## Contribute
+## Demos
 
-Buy Doll an asset: https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA
+MiraTech comes first.
+
+- Tech, MiraTech: https://www.youtube.com/@MiraTechTM
+- Politics, The White Witch: https://www.youtube.com/@TheWhiteWitchTM
+
+## Open source
+
+The public site is not in this list.
+
+- https://github.com/MiraTechTM/doll
+- https://github.com/MiraTechTM/doll-engine
+- https://github.com/MiraTechTM/doll-script
+- https://github.com/MiraTechTM/doll-runtime
+- https://github.com/MiraTechTM/doll-assets
+- https://github.com/MiraTechTM/doll-studio
+- https://github.com/MiraTechTM/doll-pro
+
+Studio and Pro are reserved. The programs are not in those folders yet.
+
+## Page marks
+
+[@Mira] keeps that speaker. [@Name!call] selects and runs call. [/] is the previous speaker. [!sip] runs sip. [&applause] is the whole clip. [&applause 3] stores 3 seconds. [&drum roll] is the clip drumroll. A line that starts with Mira: names her. A heading titles the cards under it. A blank line is the next card. A fence of three backticks is shown, not spoken. The default speaker is Mira.
+
+## Fund
+
+Fund the dolls: https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA
+
+A gift buys dolls and assets. It does not buy a feature in the engine.

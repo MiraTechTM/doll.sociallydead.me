@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Doll Script is MAGIC. Names, events, classes, and the cup that sips in the pause after her line.">
+  <meta name="description" content="Doll Script compiles to bytecode. Calls start with ds. The doll's name is an argument.">
   <meta name="author" content="Mira">
   <link rel="canonical" href="https://doll.sociallydead.me/script/">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
@@ -15,12 +15,12 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Doll">
   <meta property="og:title" content="Doll Script">
-  <meta property="og:description" content="Doll Script is MAGIC. Names, events, classes, and the cup that sips in the pause after her line.">
+  <meta property="og:description" content="Doll Script compiles to bytecode. Calls start with ds. The doll's name is an argument.">
   <meta property="og:url" content="https://doll.sociallydead.me/script/">
   <meta property="og:image" content="https://doll.sociallydead.me/assets/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Doll Script">
-  <meta name="twitter:description" content="Names, events, classes, and the cup that sips in the pause after her line.">
+  <meta name="twitter:description" content="Bytecode. Calls start with ds. The doll's name is an argument.">
   <meta name="twitter:image" content="https://doll.sociallydead.me/assets/images/og.jpg">
   <title>Doll Script</title>
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -36,11 +36,34 @@
       <ul>
         <li><a href="/room/">The room</a></li>
         <li><a href="/script/" aria-current="page">Doll Script</a></li>
-        <li><a href="https://www.youtube.com/@MiraTechTM" target="_blank" rel="noopener noreferrer">Demo</a></li>
+        <li>
+          <details class="menu">
+            <summary>Demos</summary>
+            <div class="menu-panel">
+              <a href="https://www.youtube.com/@MiraTechTM" target="_blank" rel="noopener noreferrer">MiraTech<small>Tech</small></a>
+              <a href="https://www.youtube.com/@TheWhiteWitchTM" target="_blank" rel="noopener noreferrer">The White Witch<small>Politics</small></a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="menu">
+            <summary>Open source</summary>
+            <div class="menu-panel">
+              <a href="https://github.com/MiraTechTM/doll" target="_blank" rel="noopener noreferrer">Doll<small>The Qt client</small></a>
+              <a href="https://github.com/MiraTechTM/doll-engine" target="_blank" rel="noopener noreferrer">Engine<small>Dolls, mixer, speech</small></a>
+              <a href="https://github.com/MiraTechTM/doll-script" target="_blank" rel="noopener noreferrer">Script<small>Bytecode. Calls start with ds</small></a>
+              <a href="https://github.com/MiraTechTM/doll-runtime" target="_blank" rel="noopener noreferrer">Runtime<small>The show, the page, the pie</small></a>
+              <a href="https://github.com/MiraTechTM/doll-assets" target="_blank" rel="noopener noreferrer">Assets<small>Dolls, props, plates</small></a>
+              <a href="https://github.com/MiraTechTM/doll-studio" target="_blank" rel="noopener noreferrer">Studio<small>Reserved. For making assets</small></a>
+              <a href="https://github.com/MiraTechTM/doll-pro" target="_blank" rel="noopener noreferrer">Pro<small>Reserved. The same client</small></a>
+            </div>
+          </details>
+        </li>
+        <li><a href="/fund/">Fund</a></li>
       </ul>
       <div class="nav-end">
         <a class="ua" href="https://thewhitewitchtm.sociallydead.me/ukraine/" aria-label="I support Ukraine"><span></span><span></span></a>
-        <a class="asset" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Buy Doll an asset</a>
+        <a class="asset" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Fund the dolls</a>
       </div>
     </nav>
   </header>
@@ -50,15 +73,14 @@
       <div class="side-stick">
         <img src="/assets/images/mira.jpg" width="832" height="1248" alt="Mira, close, orange hair and a red blouse, singing over a cup of coffee.">
         <p class="rail-kicker">The cup</p>
-        <p class="rail-text"><code>assets/coffee/script.magic</code>. The numbers live on the cup. The file is the performance.</p>
+        <p class="rail-text"><code>mira.coffee</code>. The old file is <code>script.magic</code>. New work is <code>script.ds</code> beside it.</p>
         <ul class="rail-links">
-          <li><a href="#names">Names</a></li>
+          <li><a href="#file">The file</a></li>
           <li><a href="#events">Events</a></li>
-          <li><a href="#language">The language</a></li>
           <li><a href="#page">On the page</a></li>
-          <li><a href="#lsl">OpenSim</a></li>
-          <li><a href="#sounds">Sounds</a></li>
-          <li><a href="/#contribute">Contribute</a></li>
+          <li><a href="#calls">Calls</a></li>
+          <li><a href="#later">Later</a></li>
+          <li><a href="/fund/">Fund</a></li>
         </ul>
       </div>
     </aside>
@@ -66,58 +88,40 @@
     <main id="main" class="content-area">
       <p class="kicker">Language</p>
       <h1>Doll Script</h1>
-      <p class="lede">Worn assets run Doll Script. The language is MAGIC: functions, classes, and modules, compiled to JavaScript. Doll runs that JavaScript.</p>
+      <p class="lede">Doll Script compiles to bytecode. A call starts with <code>ds</code>. The doll's name is an argument when the call moves someone: <code>dsSetPos("mira", -0.62, 0.16, 0)</code>. <code>self</code> is the doll whose event is running.</p>
+
+      <section id="file">
+        <h2>The file</h2>
+        <p>A file is functions. There is no code outside a function. <code>fn</code>, <code>let</code>, <code>if</code> / <code>elseif</code> / <code>else</code>, <code>while</code>, <code>for i = a to b</code> (inclusive), <code>return</code>. A comment is <code>--</code>.</p>
+        <p>This is the stage sample. It is the script the client runs.</p>
+        <pre><code>fn init()
+  dsSpawn(self)
+  dsSetPos(self, -0.62, 0.16, 0)
+  dsSetStance(self, "ground")
+  dsText2D("title", "Doll", 0.08, 0.08)
+  dsText3D("sign", "hello", 0, 1.6, 0)
+  dsSay("hello")
+end
+
+fn always()
+  if dsSpeaking() then
+    dsSetAnim(self, "talk", 4)
+  else
+    dsSetAnim(self, "stand", 3)
+  end
+end</code></pre>
+        <p>Speech uses the doll whose event is running, so <code>dsSay("hello")</code> is her line. A write that places someone takes her name first.</p>
+      </section>
 
       <section id="names">
         <h2>Names</h2>
-        <p>A doll has a name. Mira is <code>mira</code>. The witch is <code>witch</code>. The tiefling is <code>tiefling</code>. The singer is <code>singer</code>. The professor is <code>professor</code>. The same pattern names the rest of the company: <code>reaper</code>, <code>mandy</code>, <code>kimmel</code>, <code>miller</code>, <code>billy</code>, <code>elon</code>, <code>desi</code>, <code>trump</code>, <code>colbert</code>, <code>meyers</code>, <code>obama</code>, <code>aoc</code>, <code>bernie</code>, <code>stewart</code>, <code>putin</code>, <code>zelensky</code>, <code>oliver</code>, <code>rfk</code>, <code>si</code>, <code>goddess</code>, <code>jesus</code>, <code>god</code>.</p>
-        <p>Maren is <code>maren</code>, at 34. Grant is <code>grant</code>, at 40. Those two voices are generated. They are not Mira's clip. The singer keeps Mira's voice. The goddess keeps the witch's.</p>
-        <p>A dot reaches what she wears. The doll and the asset are the same kind of thing. Each one has properties, functions, and events.</p>
-        <ul>
-          <li><code>mira.speaking</code> is a property.</li>
-          <li><code>mira.say("hello")</code> is a function.</li>
-          <li><code>mira.always</code> is an event.</li>
-          <li><code>mira.coffee.pos</code> places the cup.</li>
-          <li><code>mira.coffee.hold_target</code> is a number that lives on the cup.</li>
-          <li><code>mira.coffee.hold()</code> is one of the cup's functions.</li>
-        </ul>
-        <p>A few of the worn names: <code>mira.coffee</code>, <code>witch.hat</code>, <code>witch.wand</code>, <code>witch.book</code>, <code>tiefling.horns</code>, <code>tiefling.ears</code>, <code>tiefling.tail</code>, <code>reaper.scythe</code>, <code>mandy.flower</code>, <code>miller.fangs</code>, <code>desi.mic</code>, <code>singer.guitar</code>, <code>professor.book</code>.</p>
-      </section>
-
-      <section id="cup">
-        <h2>The cup</h2>
-        <p>That file is <code>assets/coffee/script.magic</code>. <code>hold</code> is the cup's own function, so the host names come in by import. <code>@doll</code> brings every host name when you are not using one of them for yourself. A function in the doll's own file lands on her. <code>hello()</code> in <code>assets/mira/script.magic</code> is <code>mira.hello</code>.</p>
-        <pre><code>import ik, curl, emit, closeJaw, tilt, speaking, mouth from "doll"
-
-fn hold()
-  ik("right", "mChest", "mHead", "hold", "sip")
-  curl("right")
-end
-
-fn steam()
-  emit()
-end
-
-fn sip()
-  closeJaw("sip_jaw")
-  tilt("mHead", "sip_nod")
-end
-
-let holds = "right"
-
-fn always()
-  mira.coffee.hold()
-  mira.coffee.steam()
-  if not speaking() or mouth() &lt;= 0.08 then
-    mira.coffee.sip()
-  end
-end</code></pre>
-        <p>A sip is the pause after a line, not the line itself. The numbers stay on <code>mira.coffee</code>. The file is the performance.</p>
+        <p>A doll has a name. Mira is <code>mira</code>. The witch is <code>witch</code>. The tiefling is <code>tiefling</code>. The company is the list on <a href="/room/">the room</a> page.</p>
+        <p>A worn piece is <code>doll.prop</code>. The ones with a mesh: <code>mira.coffee</code>, <code>witch.hat</code>, <code>witch.wand</code>, <code>witch.book</code>, <code>tiefling.horns</code>, <code>tiefling.ears</code>, <code>tiefling.tail</code>, <code>reaper.scythe</code>, <code>mandy.flower</code>, <code>miller.fangs</code>, <code>desi.mic</code>, <code>singer.guitar</code>.</p>
       </section>
 
       <section id="events">
         <h2>Events</h2>
-        <p>Write <code>fn chapterEnd</code> in the file that owns the event. That function is the object's handler, and it runs first. <code>+ chapterEnd(chapter)</code> listens after it. <code>- chapterEnd</code> removes the listeners this script added. It leaves <code>fn chapterEnd</code> in place. <code>-n + 1</code> stays arithmetic. <code>raise("tick", 4)</code> sends that name and one value. Listeners run in the order they were added.</p>
+        <p>Write <code>fn</code> and the event name. A script with no function of that name does nothing for that event. A missing script is a failure.</p>
         <table>
           <thead>
             <tr><th>Event</th><th>When it runs</th></tr>
@@ -127,213 +131,91 @@ end</code></pre>
             <tr><td><code>start</code></td><td>Play or export begins.</td></tr>
             <tr><td><code>stop</code></td><td>Play or export ends.</td></tr>
             <tr><td><code>destroy</code></td><td>The script is replaced.</td></tr>
-            <tr><td><code>chapterStart</code></td><td>A chapter opens. The argument is that chapter.</td></tr>
-            <tr><td><code>chapterEnd</code></td><td>That chapter closes. The argument is the chapter that closed.</td></tr>
-            <tr><td><code>always</code></td><td>Every pose. The doll first, then each worn asset. The cup sips here, in the pause after her line.</td></tr>
+            <tr><td><code>chapterStart</code></td><td>A chapter opens.</td></tr>
+            <tr><td><code>chapterEnd</code></td><td>That chapter closes.</td></tr>
+            <tr><td><code>always</code></td><td>Every pose. The cup sips here, in the pause after her line.</td></tr>
             <tr><td><code>pose</code></td><td>With <code>always</code>.</td></tr>
-            <tr><td><code>timer</code></td><td>After <code>setTimer(seconds)</code>.</td></tr>
+            <tr><td><code>timer</code></td><td>When the timer fires.</td></tr>
             <tr><td><code>attach</code></td><td>When it is worn.</td></tr>
             <tr><td><code>touch</code></td><td>When it is touched.</td></tr>
-            <tr><td><code>listen</code></td><td>When someone speaks. The argument is <code>who</code>, <code>text</code>, and <code>how</code>. <code>how</code> is <code>say</code>, <code>whisper</code>, or <code>shout</code>.</td></tr>
+            <tr><td><code>listen</code></td><td>When someone speaks.</td></tr>
           </tbody>
         </table>
-        <p>The chapter argument is <code>title</code>, <code>start</code>, <code>end</code>, <code>speaker</code>, <code>time</code>, and <code>speaking</code>. <code>chapterStart</code> receives the chapter that opened. <code>chapterEnd</code> receives the chapter that closed. On a prop, <code>phase</code> is 0 at rest and 1 at the middle of its performance. On the doll, <code>phase</code> is how far the chapter has gone, from 0 to 1. <code>chapter</code> is the title on the clock.</p>
-      </section>
-
-      <section id="language">
-        <h2>The language</h2>
-        <p>Doll Script is MAGIC. A class has fields and functions. An interface names functions and has no fields. <code>class Child is Cup does Named</code> has one parent. <code>interface Tagged is Named</code> includes the parent interface. <code>type</code> of an instance is the class name. The interface is not a value.</p>
-        <pre><code>interface Named
-  fn label() as string
-end
-
-class Cup does Named
-  fn label() as string
-    return "coffee"
-  end
-end</code></pre>
-        <p><code>try</code> needs <code>catch</code>, <code>finally</code>, or both. <code>finally</code> runs before <code>return</code>, <code>break</code>, and <code>continue</code> leave. A <code>throw</code> with only <code>finally</code> runs that cleanup, and then the error leaves. <code>throw "broke"</code> and <code>throw error("broke")</code> are the same kind of error.</p>
-        <pre><code>try
-  risky()
-catch err
-  print err.message
-finally
-  print "done"
-end</code></pre>
       </section>
 
       <section id="page">
         <h2>On the page</h2>
-        <p>Square brackets mark the page, the way a link does. A speaker stays until a later mark names a different one. The first paragraph, before any name, is Mira's. Words written before the first mark in a paragraph stay with the speaker already chosen. <code>Mira:</code> at the start of a line still names her.</p>
+        <p>Square brackets mark the page. A speaker stays until a later mark names a different one. The first paragraph, before any name, is Mira's. <code>Mira:</code> at the start of a line still names her. Spoken text drops the marks. A fence of three backticks is shown, not spoken. A blank line is the next card. A heading is the title on the cards under it.</p>
         <pre><code>[@Mira] The cup is warm.
 
 [@Witch] The wand is awake. [!spark]
 
-[@Trump!trump.rant] The suit is the avatar.
+[/]
 
-[!sip]</code></pre>
-        <pre><code>[@Witch] One.
-
-Still the witch.
-
-[@Mira] Now Mira.
-
-And still Mira.</code></pre>
-        <p>The second paragraph is still the witch. The fourth is still Mira.</p>
+[&amp;applause 3]
+Thank you.</code></pre>
         <table>
           <thead>
             <tr><th>Mark</th><th>What it does</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>[@Witch]</code></td><td>Selects that speaker. Later paragraphs keep her until a new name is selected.</td></tr>
-            <tr><td><code>[@Mira :)]</code></td><td>A smile can sit in the bracket. <code>:smile:</code> does the same.</td></tr>
-            <tr><td><code>[/]</code></td><td>Closes the open speaker. The previous speaker comes back.</td></tr>
-            <tr><td><code>[&amp;applause]</code></td><td>Plays the whole clip. The sounds are applause, cheers, boos, laugh, drum roll, and rimshot.</td></tr>
-            <tr><td><code>[&amp;applause 3]</code></td><td>Plays for 3 seconds. The last second fades. Speech continues when that time ends.</td></tr>
-            <tr><td><code>[@Singer]</code></td><td>Selects that speaker. Later paragraphs keep her until a new name, or until <code>[/]</code> in the same paragraph.</td></tr>
-            <tr><td><code>[!sip]</code></td><td>Runs the function <code>sip</code>.</td></tr>
-            <tr><td><code>[@Trump!trump.rant]</code></td><td>Runs that script on Trump, even when another mouth is talking. <code>!</code> names the script, so the cue is <code>trump.rant</code>.</td></tr>
-            <tr><td><code>[!mira.coffee.hold]</code></td><td>Runs that function.</td></tr>
-            <tr><td><code>[!hold](mira.coffee.hold())</code></td><td>Runs the script after the bracket.</td></tr>
-            <tr><td><code>[! mira.coffee.sip() ]</code></td><td>The call can sit inside the brackets.</td></tr>
+            <tr><td><code>[@Mira]</code></td><td>This speaker, until a later mark.</td></tr>
+            <tr><td><code>[@Name!call]</code></td><td>That speaker, and run <code>call</code>.</td></tr>
+            <tr><td><code>[/]</code></td><td>Previous speaker.</td></tr>
+            <tr><td><code>[!sip]</code></td><td>Run <code>sip</code> on the current speaker.</td></tr>
+            <tr><td><code>[&amp;applause]</code></td><td>The whole clip.</td></tr>
+            <tr><td><code>[&amp;applause 3]</code></td><td>Three seconds. The page may say the last second fades. The parser stores <code>3</code>.</td></tr>
+            <tr><td><code>[&amp;drum roll]</code></td><td>The clip <code>drumroll</code>.</td></tr>
+            <tr><td><code>Mira:</code></td><td>That speaker, at the start of a line.</td></tr>
           </tbody>
         </table>
-        <p><code>[/]</code> ends the open tag. The previous speaker resumes, so one paragraph can hold several speakers. Each of those is its own chapter card: the mouth and the voice stay with that doll. A sound does not carry into the next paragraph. A speaker does.</p>
-        <p>A fence is three backticks. Doll shows that listing on the terminal, in the same colors, while the chapter is on the clock. MAGIC inside the fence is highlighted and checked.</p>
-        <p>The spoken text leaves the marks off, and it leaves the markdown marks off too. A call with no words of its own rides on the nearest spoken line. LOL and LMAO are a laugh. IMHO is “in my humble opinion”. The voice says the words. It does not spell the letters.</p>
-        <p>The project starts as <code>main.md</code> and <code>main.ds</code>, with intro and extro beside them. A short call can sit on the page. Longer functions live in <code>main.ds</code>. Typing <code>@</code> then <code>!</code> completes the names.</p>
+        <p>The sounds are applause, cheers, boos, laugh, drum roll, and rimshot.</p>
       </section>
 
-      <section id="sounds">
-        <h2>Sounds</h2>
-        <p><code>sound()</code> is the audience cue on this line: applause, cheers, boos, laugh, drumroll, or rimshot. It is empty when the line is speech only. No number plays the whole clip. A number is seconds, and the last second fades. <code>singing()</code> stays, and it is false. The page does not sing. <code>tune()</code>, <code>bpm()</code>, <code>beat()</code>, and <code>pulse()</code> stay, and they are quiet.</p>
-        <p>The guitar is <code>singer.guitar</code>. It hangs on the chest. Its script still calls <code>hands()</code>, and the strum sits still while those numbers are quiet.</p>
+      <section id="cup">
+        <h2>The cup</h2>
+        <p><code>mira.coffee</code> holds, steams, and sips in the pause after her line. The numbers live on the cup. The file is the performance. The old one is <code>doll-assets/props/coffee/script.magic</code>. New work is <code>script.ds</code> beside it. The sip runs while somebody else is speaking. A blank line and her own line do not sip.</p>
       </section>
 
-      <section id="lsl">
-        <h2>OpenSim and LSL, without the prefix</h2>
-        <p>Doll Script uses the same calls as OpenSim and LSL. The <code>ll</code> and <code>os</code> prefixes are not part of the name. <code>llSay</code> is not a Doll name. The call is <code>say</code>. <code>osNpcMoveTo</code> is <code>npcMoveTo</code>. A read that is only a property drops <code>Get</code> as well, so <code>llGetPos</code> is <code>pos</code> and <code>llSetPos</code> is <code>setPos</code>. The next letter after the prefix is lowercase. The short name acts on the object whose event is running.</p>
-        <p>Land, money, teleport, experiences, vehicles, and grid admin are not in this room. A name here is a call the script may use. It is not a claim that every grid function runs.</p>
-        <h3>Motion</h3>
+      <section id="calls">
+        <h2>Calls</h2>
+        <p>The prefix is <code>ds</code>. A row here is a call the bytecode has. The room is local. Land, money, teleport, experiences, vehicles, and grid admin are not in this bytecode yet.</p>
+        <p><code>dsSetRot</code> stores an Euler triple. The region is 256 m, Z up, X east, Y north. Stage numbers, such as Mira at <code>-0.62, 0.16, 0</code>, are a different frame. The engine does not convert one into the other.</p>
+        <h3>Where she stands</h3>
         <table>
           <thead>
             <tr><th>LSL or OpenSim</th><th>Doll</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>llGetPos</code> <code>llSetPos</code></td><td><code>pos</code> <code>setPos</code></td></tr>
-            <tr><td><code>llGetRot</code> <code>llSetRot</code></td><td><code>rot</code> <code>setRot</code>. Euler radians.</td></tr>
-            <tr><td><code>llGetScale</code> <code>llSetScale</code></td><td><code>scale</code> <code>setScale</code></td></tr>
-            <tr><td><code>llGetLocalPos</code> <code>llSetLocalPos</code></td><td><code>localPos</code> <code>setLocalPos</code></td></tr>
-            <tr><td><code>llGetLocalRot</code> <code>llSetLocalRot</code></td><td><code>localRot</code> <code>setLocalRot</code></td></tr>
-            <tr><td><code>llMoveToTarget</code> <code>llStopMoveToTarget</code></td><td><code>moveTo</code> <code>stopMove</code></td></tr>
-            <tr><td><code>llLookAt</code> <code>llStopLookAt</code> <code>llRotLookAt</code></td><td><code>lookAt</code> <code>stopLook</code> <code>rotLookAt</code></td></tr>
-            <tr><td><code>llSetKeyframedMotion</code></td><td><code>keyframe</code></td></tr>
-            <tr><td><code>llStartAnimation</code> <code>llStopAnimation</code></td><td><code>startAnimation</code> <code>stopAnimation</code></td></tr>
-            <tr><td><code>llSetAnimationOverride</code> <code>llResetAnimationOverride</code></td><td><code>setAnimationOverride</code> <code>resetAnimationOverride</code></td></tr>
-            <tr><td><code>llGetAnimation</code> <code>llGetAnimationList</code> <code>llGetAnimationOverride</code></td><td><code>animation</code> <code>animations</code> <code>animationOverride</code></td></tr>
-            <tr><td><code>llApplyImpulse</code> <code>llSetForce</code> <code>llSetTorque</code> <code>llSetBuoyancy</code></td><td><code>applyImpulse</code> <code>setForce</code> <code>setTorque</code> <code>setBuoyancy</code></td></tr>
-            <tr><td><code>llGetVel</code> <code>llGetAccel</code> <code>llGetOmega</code></td><td><code>vel</code> <code>accel</code> <code>omega</code></td></tr>
-            <tr><td><code>llSitTarget</code> <code>llAvatarOnSitTarget</code> <code>llUnSit</code></td><td><code>sit</code> <code>sitter</code> <code>unsit</code></td></tr>
-            <tr><td><code>llAttachToAvatar</code> <code>llDetachFromAvatar</code> <code>llGetAttached</code></td><td><code>wear</code> <code>detach</code> <code>attached</code></td></tr>
+            <tr><td><code>llSay</code> <code>llWhisper</code> <code>llShout</code></td><td><code>dsSay</code> <code>dsWhisper</code> <code>dsShout</code>. The text is the argument. The speaker is <code>self</code>.</td></tr>
+            <tr><td><code>llGetPos</code> <code>llSetPos</code></td><td><code>dsPos</code> <code>dsSetPos</code>. The name, then three numbers on the write.</td></tr>
+            <tr><td><code>llGetRot</code> <code>llSetRot</code></td><td><code>dsRot</code> <code>dsSetRot</code>. Euler triples.</td></tr>
+            <tr><td><code>llGetScale</code> <code>llSetScale</code></td><td><code>dsScale</code> <code>dsSetScale</code>.</td></tr>
+            <tr><td><code>llPlaySound</code> <code>llLoopSound</code> <code>llStopSound</code></td><td><code>dsPlaySound</code> <code>dsLoopSound</code> <code>dsStopSound</code>. A clip name. A loop that is already playing keeps its place.</td></tr>
+            <tr><td><code>llGetRegionName</code></td><td><code>dsRegion</code>. <code>dsSetRegion</code> names it.</td></tr>
+            <tr><td>The parcel name at a point</td><td><code>dsParcel</code>. Two numbers, x then y.</td></tr>
+            <tr><td><code>llStartAnimation</code></td><td><code>dsSetAnim</code> with a priority. Higher priority holds. An equal priority replaces. <code>dsAnim</code> reads the name.</td></tr>
+            <tr><td>Worn XML</td><td><code>dsImportPack</code>. The doll, then the pack.</td></tr>
           </tbody>
         </table>
-        <h3>Voice</h3>
-        <table>
-          <thead>
-            <tr><th>LSL</th><th>Doll</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>llSay</code> <code>llWhisper</code> <code>llShout</code></td><td><code>say</code> <code>whisper</code> <code>shout</code></td></tr>
-            <tr><td><code>llOwnerSay</code> <code>llRegionSayTo</code></td><td><code>ownerSay</code> <code>sayTo</code></td></tr>
-            <tr><td><code>llListen</code></td><td><code>listen</code></td></tr>
-            <tr><td><code>llDialog</code> <code>llTextBox</code></td><td><code>dialog</code> <code>textBox</code></td></tr>
-            <tr><td><code>llPlaySound</code> <code>llLoopSound</code> <code>llStopSound</code> <code>llTriggerSound</code></td><td><code>playSound</code> <code>loopSound</code> <code>stopSound</code> <code>triggerSound</code></td></tr>
-            <tr><td><code>llAdjustSoundVolume</code></td><td><code>volume</code></td></tr>
-          </tbody>
-        </table>
-        <h3>NPC</h3>
-        <table>
-          <thead>
-            <tr><th>OpenSim</th><th>Doll</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>osNpcCreate</code> <code>osNpcRemove</code></td><td><code>npcCreate</code> <code>npcRemove</code></td></tr>
-            <tr><td><code>osNpcSay</code> <code>osNpcWhisper</code> <code>osNpcShout</code></td><td><code>npcSay</code> <code>npcWhisper</code> <code>npcShout</code></td></tr>
-            <tr><td><code>osNpcMoveTo</code> <code>osNpcMoveToTarget</code></td><td><code>npcMoveTo</code></td></tr>
-            <tr><td><code>osNpcPlayAnimation</code> <code>osNpcStopAnimation</code></td><td><code>npcPlayAnimation</code> <code>npcStopAnimation</code></td></tr>
-            <tr><td><code>osNpcSit</code> <code>osNpcStand</code></td><td><code>npcSit</code> <code>npcStand</code></td></tr>
-            <tr><td><code>osNpcLookAt</code> <code>osNpcTouch</code></td><td><code>npcLookAt</code> <code>npcTouch</code></td></tr>
-            <tr><td><code>osNpcGetPos</code> <code>osNpcSetRot</code> <code>osNpcGetRot</code></td><td><code>npcPos</code> <code>npcSetRot</code> <code>npcRot</code></td></tr>
-            <tr><td><code>osSetSpeed</code></td><td><code>setSpeed</code></td></tr>
-            <tr><td><code>osAvatarPlayAnimation</code> <code>osAvatarStopAnimation</code></td><td><code>playAnimation</code> <code>stopAnimation</code></td></tr>
-          </tbody>
-        </table>
-        <h3>Picture</h3>
-        <table>
-          <thead>
-            <tr><th>LSL or OpenSim</th><th>Doll</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>osDrawText</code> <code>osDrawImage</code> <code>osDrawLine</code></td><td><code>drawText</code> <code>drawImage</code> <code>drawLine</code></td></tr>
-            <tr><td><code>osDrawRectangle</code> <code>osDrawFilledRectangle</code></td><td><code>drawRectangle</code> <code>drawFilledRectangle</code></td></tr>
-            <tr><td><code>osDrawEllipse</code> <code>osDrawFilledEllipse</code></td><td><code>drawEllipse</code> <code>drawFilledEllipse</code></td></tr>
-            <tr><td><code>osMovePen</code> <code>osSetPenColor</code> <code>osSetPenSize</code></td><td><code>movePen</code> <code>penColor</code> <code>penSize</code></td></tr>
-            <tr><td><code>osSetFontName</code> <code>osSetFontSize</code> <code>osGetDrawStringSize</code></td><td><code>font</code> <code>fontSize</code> <code>textSize</code></td></tr>
-            <tr><td><code>llSetText</code> <code>llSetColor</code> <code>llSetAlpha</code> <code>llSetTexture</code></td><td><code>setText</code> <code>setColor</code> <code>setAlpha</code> <code>setTexture</code></td></tr>
-            <tr><td><code>llSetPrimitiveParams</code> <code>llGetPrimitiveParams</code></td><td><code>setParams</code> <code>params</code></td></tr>
-            <tr><td><code>llParticleSystem</code> <code>osParticleSystem</code></td><td><code>emit</code></td></tr>
-          </tbody>
-        </table>
-        <h3>Clock and text</h3>
-        <table>
-          <thead>
-            <tr><th>LSL</th><th>Doll</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>llGetTime</code> <code>llResetTime</code></td><td><code>clock</code> <code>resetClock</code></td></tr>
-            <tr><td><code>llSetTimerEvent</code> <code>llSleep</code></td><td><code>setTimer</code> <code>sleep</code></td></tr>
-            <tr><td><code>llGetUnixTime</code> <code>llGetTimestamp</code></td><td><code>unix</code> <code>timestamp</code></td></tr>
-            <tr><td><code>llAbs</code> <code>llFloor</code> <code>llCeil</code> <code>llRound</code></td><td><code>abs</code> <code>floor</code> <code>ceil</code> <code>round</code></td></tr>
-            <tr><td><code>llSqrt</code> <code>llPow</code> <code>llLog</code> <code>llLog10</code></td><td><code>sqrt</code> <code>pow</code> <code>log</code> <code>log10</code></td></tr>
-            <tr><td><code>llSin</code> <code>llCos</code> <code>llTan</code></td><td><code>sin</code> <code>cos</code> <code>tan</code></td></tr>
-            <tr><td><code>llAsin</code> <code>llAcos</code> <code>llAtan2</code></td><td><code>asin</code> <code>acos</code> <code>atan2</code></td></tr>
-            <tr><td><code>llFrand</code></td><td><code>frand</code></td></tr>
-            <tr><td><code>llVecMag</code> <code>llVecNorm</code> <code>llVecDist</code></td><td><code>mag</code> <code>norm</code> <code>dist</code></td></tr>
-            <tr><td><code>llToUpper</code> <code>llToLower</code> <code>llStringTrim</code></td><td><code>upper</code> <code>lower</code> <code>trim</code></td></tr>
-            <tr><td><code>llSubStringIndex</code> <code>llGetSubString</code></td><td><code>find</code> <code>slice</code>. Indexes start at 0. <code>slice</code> stops before <code>end</code>.</td></tr>
-            <tr><td><code>llDumpList2String</code> <code>llCSV2List</code></td><td><code>join</code> <code>split</code></td></tr>
-            <tr><td><code>llGetOwner</code> <code>llGetKey</code> <code>llGetStatus</code></td><td><code>owner</code> <code>key</code> <code>status</code>. <code>owner</code> here is <code>mira</code>.</td></tr>
-            <tr><td><code>llGetLinkNumber</code> <code>llMessageLinked</code></td><td><code>link</code> <code>message</code></td></tr>
-          </tbody>
-        </table>
-        <p><code>min</code>, <code>max</code>, <code>mod</code>, <code>dot</code>, <code>cross</code>, <code>lerp</code>, and <code>clamp</code> are the small arithmetic. <code>mod(a, 0)</code> is 0. <code>==</code> stays exact. <code>same</code> compares lists and <code>{x, y, z}</code> records by value. <code>replace</code> swaps one piece of text for another. Aiming the hand is <code>ik</code>, <code>curl</code>, <code>tilt</code>, and <code>closeJaw</code>. A tail wags with <code>sway</code>. <code>prop("hold_target")</code> still reads a number. So does <code>mira.coffee.hold_target</code>.</p>
-        <p><code>speaker()</code> is the chapter speaker, lowercased. <code>live()</code> is the line being spoken. <code>offer("witch")</code> points a worn mic at another doll. <code>wearer()</code> is the doll who owns the asset whose script is running. <code>owner()</code> is the page doll.</p>
+        <p>Also on the stage: <code>dsSpawn</code>, <code>dsDespawn</code>, <code>dsSetStance</code>, <code>dsStance</code>. Talk in the sample is priority 4. The stand in the sample is priority 3.</p>
+        <h3>The show</h3>
+        <p>These have no LSL twin worth forcing. <code>dsText2D</code> and <code>dsText3D</code> put text on the screen and in the room. <code>dsClearText</code> takes it down. <code>dsSetCamera</code> takes x, y, z, yaw, and pitch. <code>dsCamera</code>, <code>dsCameraYaw</code>, and <code>dsCameraPitch</code> read it back. <code>dsClock</code>, <code>dsSpeaking</code>, <code>dsChapter</code>, <code>dsMouth</code>, and <code>dsSpeaker</code> are the show.</p>
+        <p>The small arithmetic is <code>dsVec</code>, <code>dsMag</code>, <code>dsDist</code>, <code>dsLerp</code>, <code>dsClamp</code>, <code>dsFloor</code>, <code>dsCeil</code>, <code>dsRound</code>, <code>dsAbs</code>, <code>dsMin</code>, <code>dsMax</code>, and <code>dsSqrt</code>.</p>
       </section>
 
-      <section id="picture">
-        <h2>Picture</h2>
-        <p><code>@2d</code> and <code>@3d</code> are MAGIC's picture modules. In Doll they draw into the room. A 3D sprite or box uses that module's axes: X to the right, Y up, Z toward you. Doll maps those onto the scene, where Z is up and the face looks down +X.</p>
-        <p><code>setCamera</code> moves the view, from <code>@3d</code> or from <code>@doll</code>. <code>camera</code> reads it back. A 2D sprite sits on the picture. <code>sprite</code>, <code>box</code>, <code>motion</code>, <code>update</code>, and <code>onCollision</code> keep their names.</p>
-        <p><code>Terminal</code> keeps a cell grid. <code>place(x, y, z)</code> sits that grid in an Apple II on the stage, and the glass colors the MAGIC. <code>@games</code>, <code>@sound</code>, and <code>@hex</code> are here too.</p>
-        <pre><code>@3d as world
-
-let scene = new world.Engine()
-scene.sprite("✦", 0.15, 1.3, -0.2, 0.12)
-scene.box(0.2, 0.9, -0.4, 0.15, 0.15, 0.15, "#d4552a")
-
-fn always()
-  scene.update()
-end</code></pre>
-        <p><code>tv</code>, <code>news</code>, <code>terminal</code>, <code>canvas</code>, <code>dragon</code>, <code>frog</code>, <code>cat</code>, <code>dog</code>, <code>bird</code>, <code>bat</code>, <code>aquarium</code>, <code>plant</code>, <code>ghost</code>, <code>skeleton</code>, and <code>laptop</code> are the script names. <code>prop("tv-2")</code> reaches a second one. The fish swim. A bigger tank holds more of them. <code>tv.text</code> and <code>tv.image</code> set the screen. The image is a WebP. <code>canvas.text</code> is markdown on the linen, and speech does not read it. <code>canvas.image</code> is a picture or a video, and a video plays on the glass with its sound. <code>[!canvas,load,/path]</code> puts that file on the glass. <code>[!canvas,play]</code> and <code>[!canvas,pause]</code> run the clip. <code>[!canvas,wait]</code> holds the page until the clip ends, and the next line starts after it. <code>news.text</code> is the line on the glass. <code>terminal.text</code> is the listing. The laptop plays pong. <code>dragon.stance</code> is <code>fly</code> or <code>ground</code>. Ground folds the wings. Fly lifts him and spreads them.</p>
-        <p>A lantern, a candle, a clock, and a skull can sit on the stage beside those. The bat flaps. The lantern glows. The candle flickers. The clock hand follows <code>clock()</code>. The skull bobs. Rain, a hearth, night, and a cafe are the room tones. <code>loopSound</code> keeps the one you chose until a different name is chosen, and the loop ducks while someone speaks. Chalkboard, Cottage, White House, and Chapel are the MiraTalks loops. News, Graveyard, and Server room are fifteen-second loops. Witch house is the cottage still. The Late Cauldron is the wide neon room. A choice stays until a later chapter changes it.</p>
+      <section id="later">
+        <h2>Later</h2>
+        <p>Classes, interfaces, <code>try</code> / <code>catch</code> / <code>finally</code>, lists, and dotted calls such as <code>mira.coffee.hold()</code> still live in the Magic files in the asset tree. A later front-end lowers those files to bytecode. They are not the language to write today.</p>
+        <p><code>@2d</code>, <code>@3d</code>, <code>@games</code>, <code>@sound</code>, <code>@hex</code>, and the terminal grid are Magic modules. The picture contract in this tree is the text table.</p>
       </section>
 
       <section id="contribute">
-        <p class="kicker">Contribute</p>
-        <h2>Buy Doll an asset</h2>
-        <p>The language page is free to read. The button is Contribute. It buys Doll an asset.</p>
+        <p class="kicker">Fund</p>
+        <h2>Fund the dolls</h2>
+        <p>The language page is free to read. A gift buys dolls and assets. <a href="/fund/">The fund</a> says what it is for.</p>
         <p>
-          <a class="asset asset-large" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Buy Doll an asset</a>
+          <a class="asset asset-large" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Fund the dolls</a>
         </p>
       </section>
     </main>
@@ -342,7 +224,7 @@ end</code></pre>
       <div class="side-stick">
         <img src="/assets/images/tiefling.jpg" width="832" height="1248" alt="The tiefling asleep, red skin, copper hair, small horns.">
         <p class="rail-kicker">The tail</p>
-        <p class="rail-text">Four bones off the pelvis, <code>mTail1</code> through <code>mTail4</code>. <code>sway_speed</code> and <code>sway_amp</code> live on the tail.</p>
+        <p class="rail-text">Four bones off the pelvis, <code>mTail1</code> through <code>mTail4</code>. <code>sway()</code> wags it. That call still lives in the Magic file.</p>
       </div>
     </aside>
   </div>
@@ -351,13 +233,17 @@ end</code></pre>
     <nav class="footer-links" aria-label="Footer">
       <a href="mailto:miratechtm@sociallydead.me">Mail</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/TheWhiteWitchTM" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/MiraTechTM" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a class="asset" href="https://www.paypal.com/ncp/payment/BVY3E2H2E2VWA" target="_blank" rel="noopener noreferrer">Fund the dolls</a>
       <span aria-hidden="true">·</span>
       <a href="https://miratechtm.sociallydead.me/" target="_blank" rel="noopener noreferrer">Mira's World</a>
       <span aria-hidden="true">·</span>
       <a href="https://thewhitewitchtm.sociallydead.me/" target="_blank" rel="noopener noreferrer">The White Witch</a>
       <span aria-hidden="true">·</span>
-      <a href="https://youtube.com/@TheWhiteWitchTM" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.youtube.com/@MiraTechTM" target="_blank" rel="noopener noreferrer">MiraTech</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@TheWhiteWitchTM" target="_blank" rel="noopener noreferrer">Politics</a>
       <span aria-hidden="true">·</span>
       <a href="https://x.com/miratechtm" target="_blank" rel="noopener noreferrer">X</a>
       <span aria-hidden="true">·</span>
@@ -366,5 +252,6 @@ end</code></pre>
       <span class="ua-words"><span class="blue">🇺🇦 Ukraine is my friend.</span> <span class="gold">Slava Ukraini!</span></span>
     </nav>
   </footer>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>
