@@ -288,6 +288,26 @@ a.asset-large {
   align-items: end;
 }
 
+.show {
+  max-width: 1120px;
+  margin: 0 auto 1.75rem;
+  padding: 0 1rem;
+}
+
+.show video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  border-radius: 8px;
+}
+
+.show figcaption {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .page-frame {
   display: flex;
   align-items: stretch;
