@@ -7,7 +7,7 @@ Doll is an engine, a script, a runtime, and a Qt client. She speaks a markdown p
 ## Pages
 
 - [Home](https://doll.sociallydead.me/): the voice, the three views, the two channels, the repositories, how she runs, and the fund
-- [The room](https://doll.sociallydead.me/room/): one skeleton, one skin, the late desk, and the politics
+- [The room](https://doll.sociallydead.me/room/): one skeleton, one skin, the late desk, the politics, and Russia versus Ukraine
 - [Doll Script](https://doll.sociallydead.me/script/): bytecode, ds calls, events, page marks, and the cup
 - [Fund](https://doll.sociallydead.me/fund/): gifts for dolls and assets. The code stays free
 
